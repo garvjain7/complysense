@@ -1,0 +1,272 @@
+complysense/
+│
+├── frontend/                                              # React + Vite frontend application
+│   │
+│   ├── public/                                            # Static assets
+│   │
+│   ├── src/
+│   │   │
+│   │   ├── app/                                           # Core app initialization
+│   │   │   ├── main.tsx                                   # React entry point
+│   │   │   ├── App.tsx                                    # Root app component
+│   │   │   ├── router.tsx                                 # Route definitions
+│   │   │   └── providers.tsx                              # Global providers (QueryClient, Theme, etc.)
+│   │   │
+│   │   ├── layouts/                                       # Shared page layouts
+│   │   │   ├── DashboardLayout.tsx                        # Main authenticated layout
+│   │   │   ├── AuthLayout.tsx                             # Login/register layout
+│   │   │   └── PublicLayout.tsx                           # Public pages layout
+│   │   │
+│   │   ├── pages/                                         # Route-level pages
+│   │   │   │
+│   │   │   ├── auth/
+│   │   │   │   ├── Login.tsx                              # User login page
+│   │   │   │   ├── Register.tsx                           # Institution registration
+│   │   │   │   └── ForgotPassword.tsx                     # Password recovery
+│   │   │   │
+│   │   │   ├── onboarding/
+│   │   │   │   ├── InstitutionSetup.tsx                   # Institution onboarding wizard
+│   │   │   │   ├── DepartmentSetup.tsx                    # Department creation
+│   │   │   │   └── UserInvite.tsx                         # Invite university users
+│   │   │   │
+│   │   │   ├── dashboard/
+│   │   │   │   └── Dashboard.tsx                          # Main analytics & compliance dashboard
+│   │   │   │
+│   │   │   ├── assessments/
+│   │   │   │   ├── AssessmentList.tsx                     # Assessment history/list
+│   │   │   │   ├── AssessmentWizard.tsx                   # Multi-step questionnaire
+│   │   │   │   ├── DomainAssessment.tsx                   # Domain-specific assessment view
+│   │   │   │   └── AssessmentResults.tsx                  # Assessment scoring results
+│   │   │   │
+│   │   │   ├── compliance/
+│   │   │   │   ├── ComplianceOverview.tsx                 # Overall framework compliance status
+│   │   │   │   ├── DPDPView.tsx                           # DPDP-specific compliance view
+│   │   │   │   ├── ISO27001View.tsx                       # ISO 27001 mapping view
+│   │   │   │   └── NISTView.tsx                           # NIST CSF mapping view
+│   │   │   │
+│   │   │   ├── evidence/
+│   │   │   │   ├── EvidenceLibrary.tsx                    # Uploaded evidence/document repository
+│   │   │   │   ├── UploadEvidence.tsx                     # Evidence upload flow
+│   │   │   │   └── EvidenceDetails.tsx                    # Evidence metadata and linkage
+│   │   │   │
+│   │   │   ├── policies/
+│   │   │   │   ├── PolicyList.tsx                         # Generated policy list
+│   │   │   │   ├── PolicyGenerator.tsx                    # AI policy generation UI
+│   │   │   │   ├── PolicyEditor.tsx                       # Rich text policy editor
+│   │   │   │   └── PolicyReview.tsx                       # Policy review & approval flow
+│   │   │   │
+│   │   │   ├── mitigation/
+│   │   │   │   ├── MitigationDashboard.tsx                # Gap remediation overview
+│   │   │   │   └── MitigationTasks.tsx                    # Actionable remediation tasks
+│   │   │   │
+│   │   │   ├── vendors/
+│   │   │   │   ├── VendorList.tsx                         # Vendor inventory
+│   │   │   │   ├── VendorAssessment.tsx                   # Vendor risk assessment form
+│   │   │   │   └── VendorRiskReport.tsx                   # Vendor risk report page
+│   │   │   │
+│   │   │   ├── reports/
+│   │   │   │   ├── AuditReports.tsx                       # Audit-ready reports listing
+│   │   │   │   ├── GenerateReport.tsx                     # Generate PDF reports
+│   │   │   │   └── ReportHistory.tsx                      # Historical generated reports
+│   │   │   │
+│   │   │   ├── users/
+│   │   │   │   ├── UserManagement.tsx                     # User CRUD & RBAC
+│   │   │   │   ├── RolesPermissions.tsx                   # Role and permission management
+│   │   │   │   └── ActivityLogs.tsx                       # User activity audit logs
+│   │   │   │
+│   │   │   └── settings/
+│   │   │       ├── InstitutionSettings.tsx                # Institution profile/settings
+│   │   │       └── SecuritySettings.tsx                   # Security preferences/settings
+│   │   │
+│   │   ├── components/                                    # Shared reusable UI components
+│   │   │   ├── ui/                                        # Buttons, cards, dialogs
+│   │   │   ├── forms/                                     # Form controls and wrappers
+│   │   │   ├── charts/                                    # Compliance & score charts
+│   │   │   ├── tables/                                    # Shared table components
+│   │   │   └── layout/                                    # Sidebar, navbar, wrappers
+│   │   │
+│   │   ├── services/                                      # API communication layer
+│   │   │   ├── api.ts                                     # Axios base configuration
+│   │   │   ├── authService.ts                             # Authentication APIs
+│   │   │   ├── assessmentService.ts                       # Assessment APIs
+│   │   │   ├── complianceService.ts                       # Compliance APIs
+│   │   │   ├── policyService.ts                           # Policy APIs
+│   │   │   ├── vendorService.ts                           # Vendor APIs
+│   │   │   └── reportService.ts                           # Report generation APIs
+│   │   │
+│   │   ├── store/                                         # Zustand state stores
+│   │   │   ├── authStore.ts                               # Auth state
+│   │   │   ├── tenantStore.ts                             # Institution context state
+│   │   │   └── uiStore.ts                                 # UI/global states
+│   │   │
+│   │   ├── hooks/                                         # Shared custom hooks
+│   │   ├── utils/                                         # Frontend utility functions
+│   │   ├── types/                                         # TypeScript types/interfaces
+│   │   └── styles/                                        # Global styles/theme config
+│   │
+│   ├── vite.config.ts                                     # Vite configuration
+│   ├── tsconfig.json                                      # TypeScript config
+│   └── package.json                                       # Frontend dependencies
+│
+├── backend/                                               # Main Express backend
+│   │
+│   ├── src/
+│   │   │
+│   │   ├── server.ts                                      # HTTP server bootstrap
+│   │   ├── app.ts                                         # Express app initialization
+│   │   │
+│   │   ├── config/                                        # Infrastructure configs
+│   │   │   ├── env.ts                                     # Environment variable loader
+│   │   │   ├── db.ts                                      # PostgreSQL connection
+│   │   │   ├── redis.ts                                   # Redis connection
+│   │   │   ├── logger.ts                                  # Winston/Pino logger setup
+│   │   │   └── storage.ts                                 # File storage configuration
+│   │   │
+│   │   ├── middleware/                                    # Global middleware
+│   │   │   ├── authMiddleware.ts                          # JWT auth verification
+│   │   │   ├── rbacMiddleware.ts                          # Role-based authorization
+│   │   │   ├── tenantMiddleware.ts                        # Tenant isolation enforcement
+│   │   │   ├── errorMiddleware.ts                         # Centralized error handling
+│   │   │   └── auditMiddleware.ts                         # Audit logging middleware
+│   │   │
+│   │   ├── modules/                                       # Domain-based backend modules
+│   │   │   │
+│   │   │   ├── auth/
+│   │   │   │   ├── auth.routes.ts                         # Auth API routes
+│   │   │   │   ├── auth.controller.ts                     # Auth request handlers
+│   │   │   │   ├── auth.service.ts                        # Auth business logic
+│   │   │   │   ├── auth.repository.ts                     # Auth DB queries
+│   │   │   │   ├── auth.validation.ts                     # Auth request validation
+│   │   │   │   └── auth.types.ts                          # Auth-specific types
+│   │   │   │
+│   │   │   ├── users/
+│   │   │   │   ├── users.routes.ts                        # User management routes
+│   │   │   │   ├── users.controller.ts                    # User controllers
+│   │   │   │   ├── users.service.ts                       # User business logic
+│   │   │   │   ├── users.repository.ts                    # User database queries
+│   │   │   │   ├── users.validation.ts                    # User validation schemas
+│   │   │   │   └── users.types.ts                         # User types/interfaces
+│   │   │   │
+│   │   │   ├── onboarding/
+│   │   │   ├── assessments/
+│   │   │   │   ├── assessments.routes.ts                  # Assessment routes
+│   │   │   │   ├── assessments.controller.ts              # Assessment handlers
+│   │   │   │   ├── assessments.service.ts                 # Assessment workflows
+│   │   │   │   ├── assessments.repository.ts              # Assessment DB operations
+│   │   │   │   ├── scoring.service.ts                     # Maturity scoring engine
+│   │   │   │   ├── assessments.validation.ts              # Validation schemas
+│   │   │   │   └── assessments.types.ts                   # Assessment types
+│   │   │   │
+│   │   │   ├── compliance/
+│   │   │   │   ├── compliance.routes.ts                   # Compliance APIs
+│   │   │   │   ├── compliance.controller.ts               # Compliance controllers
+│   │   │   │   ├── compliance.service.ts                  # Compliance orchestration
+│   │   │   │   ├── compliance.repository.ts               # Compliance DB logic
+│   │   │   │   ├── rules-engine.service.ts                # Core framework mapping engine
+│   │   │   │   ├── control-mapper.service.ts              # Control-to-framework mapper
+│   │   │   │   └── compliance.types.ts                    # Compliance types
+│   │   │   │
+│   │   │   ├── controls/                                  # Control library management
+│   │   │   ├── evidence/                                  # Evidence/document workflows
+│   │   │   ├── policies/                                  # Policy lifecycle workflows
+│   │   │   ├── mitigation/                                # Gap remediation workflows
+│   │   │   ├── vendors/                                   # Vendor risk workflows
+│   │   │   ├── reports/                                   # Audit report generation
+│   │   │   └── activity-logs/                             # Audit/activity logging
+│   │   │
+│   │   ├── integrations/                                  # External/internal integrations
+│   │   │   ├── ai/
+│   │   │   │   └── aiClient.ts                            # AI-service communication client
+│   │   │   ├── email/
+│   │   │   │   └── mailer.ts                              # Email service abstraction
+│   │   │   └── storage/
+│   │   │       └── localStorage.ts                        # Local file storage adapter
+│   │   │
+│   │   ├── jobs/                                          # Background async jobs
+│   │   │   ├── report.job.ts                              # PDF report generation jobs
+│   │   │   ├── policy.job.ts                              # AI policy generation jobs
+│   │   │   └── evidence.job.ts                            # Evidence processing jobs
+│   │   │
+│   │   ├── utils/                                         # Shared backend helpers
+│   │   └── types/                                         # Express/global typings
+│   │
+│   ├── uploads/                                           # Local uploaded file storage
+│   │   ├── evidence/                                      # Uploaded evidence docs
+│   │   ├── reports/                                       # Generated reports
+│   │   ├── policies/                                      # Policy exports
+│   │   └── temp/                                          # Temporary processing files
+│   │
+│   ├── tests/                                             # Backend tests
+│   │   ├── unit/
+│   │   └── integration/
+│   │
+│   ├── tsconfig.json                                      # TypeScript configuration
+│   └── package.json                                       # Backend dependencies
+│
+├── ai-service/                                            # FastAPI + Ollama AI service
+│   │
+│   ├── app/
+│   │   │
+│   │   ├── main.py                                        # FastAPI entry point
+│   │   │
+│   │   ├── routers/                                       # AI API endpoints
+│   │   │   ├── policy_router.py                           # Policy generation endpoints
+│   │   │   ├── mitigation_router.py                       # Mitigation generation endpoints
+│   │   │   ├── compliance_router.py                       # Compliance validation endpoints
+│   │   │   ├── vendor_router.py                           # Vendor assessment endpoints
+│   │   │   └── rag_router.py                              # RAG document analysis endpoints
+│   │   │
+│   │   ├── services/                                      # AI business logic
+│   │   │   ├── ollama_service.py                          # Ollama interaction layer
+│   │   │   ├── embedding_service.py                       # Embedding generation logic
+│   │   │   ├── policy_service.py                          # Policy generation workflows
+│   │   │   ├── mitigation_service.py                      # Mitigation generation logic
+│   │   │   ├── compliance_service.py                      # AI compliance validation
+│   │   │   ├── vendor_service.py                          # Vendor AI analysis
+│   │   │   └── rag_service.py                             # Retrieval-Augmented Generation
+│   │   │
+│   │   ├── prompts/                                       # Centralized LLM prompts
+│   │   │   ├── policy_prompts.py                          # Policy generation prompts
+│   │   │   ├── mitigation_prompts.py                      # Mitigation prompts
+│   │   │   ├── vendor_prompts.py                          # Vendor risk prompts
+│   │   │   └── compliance_prompts.py                      # Compliance validation prompts
+│   │   │
+│   │   ├── rag/                                           # RAG pipeline components
+│   │   │   ├── chunker.py                                 # Document chunking logic
+│   │   │   ├── retriever.py                               # Vector retrieval logic
+│   │   │   ├── vector_store.py                            # pgvector operations
+│   │   │   └── document_parser.py                         # PDF/text extraction
+│   │   │
+│   │   ├── utils/                                         # Shared AI utilities
+│   │   │
+│   │   └── data/                                          # AI knowledge/config data
+│   │       ├── control-library/                           # DPDP/ISO/NIST mappings
+│   │       ├── vendor-profiles/                           # Known vendor intelligence
+│   │       └── policy-templates/                          # Base policy templates
+│   │
+│   ├── models/                                            # Downloaded/local models
+│   ├── logs/                                              # AI service logs
+│   ├── requirements.txt                                   # Python dependencies
+│   └── Dockerfile                                         # AI service container
+│
+├── database/                                              # Database assets
+│   ├── migrations/                                        # SQL migrations
+│   ├── seeds/                                             # Seed scripts/data
+│   └── schema/                                            # DB schema documentation
+│
+├── docs/                                                  # Technical/product documentation
+│   ├── architecture/
+│   ├── api/
+│   ├── workflows/
+│   ├── compliance/
+│   └── deployment/
+│
+├── infrastructure/                                        # DevOps & infra configs
+│   ├── docker/
+│   ├── scripts/
+│   └── monitoring/
+│
+├── .env.example                                           # Environment variable template
+├── docker-compose.yml                                     # Local multi-service orchestration
+├── README.md                                              # Project overview/setup guide
+└── package.json                                           # Root workspace config

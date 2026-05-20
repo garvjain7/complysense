@@ -1,0 +1,23 @@
+{
+  "name": "complysense-monorepo",
+  "version": "1.0.0",
+  "description": "ComplySense Monorepo - AI-assisted compliance & governance platform",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "bootstrap": "npm install && npm install --prefix frontend && npm install --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:ai": "cd ai-service && uvicorn app.main:app --reload --port 8000",
+    "dev": "concurrently --kill-others -n \"backend,frontend,ai-service\" -c \"yellow,blue,green\" \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:ai\"",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

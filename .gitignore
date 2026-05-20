@@ -1,0 +1,59 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+web_stage/
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# Python / FastAPI outputs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Uploaded folders/temp
+backend/uploads/evidence/*
+backend/uploads/reports/*
+backend/uploads/policies/*
+backend/uploads/temp/*
+!backend/uploads/evidence/.gitkeep
+!backend/uploads/reports/.gitkeep
+!backend/uploads/policies/.gitkeep
+!backend/uploads/temp/.gitkeep
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
